@@ -41,7 +41,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  selection-background-color: var(--br);
 }
 ::selection { background: rgba(184, 125, 75, .38); color: var(--os); }
 
@@ -888,14 +887,10 @@ input[type=range].dimmer::-moz-range-thumb {
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 (function () {
-  /* =========================================================================
-     ASSETS — Cole aqui os caminhos dos arquivos locais ou os data:image/...
-     do seu arquivo original para manter tudo organizado em um só lugar.
-     ========================================================================= */
   const ASSETS = {
-    logo:    'logo-luz-verbo.png',   // ou cole o base64 do #lg1
-    obra:    'clamor-obra.jpg',      // ou cole o base64 do #crown
-    moldura: 'clamor-moldura.jpg'    // ou cole o base64 do #mol
+    logo:    'LOGO%20LUZ%20E%20VERBO@4x.png',
+    obra:    'CLAMOR.jpg',
+    moldura: 'MOLDURA-BLACK---L%26V-03.png'
   };
 
   const CONTATO = { wa: '5566996025923', email: '' };
@@ -1017,7 +1012,6 @@ input[type=range].dimmer::-moz-range-thumb {
       filter.connect(masterGain);
       masterGain.connect(audioCtx.destination);
 
-      // Acorde quente em Ré (D2 + A2 + F#3 muito suave)
       [73.42, 110.0, 146.83].forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
         osc.type = i === 1 ? 'triangle' : 'sine';
@@ -1027,7 +1021,6 @@ input[type=range].dimmer::-moz-range-thumb {
         osc.connect(g);
         g.connect(filter);
         osc.start();
-        osc._stopRef = true;
         (startDrone._oscs = startDrone._oscs || []).push(osc);
       });
     } catch (_) {}
@@ -1075,7 +1068,6 @@ input[type=range].dimmer::-moz-range-thumb {
     }
   });
 
-  // Permite clicar fora do palco para sair do Modo Silêncio
   $('#silence-veil').addEventListener('click', () => { if (tw) exitSilence('Modo Silêncio (1 min)'); });
 
   /* -------------------- 6. NAVEGAÇÃO E FORMULÁRIO -------------------- */
@@ -1143,13 +1135,11 @@ input[type=range].dimmer::-moz-range-thumb {
 
   gsap.registerPlugin(ScrollTrigger);
 
-  // Lenis configurado com suavidade sem travar gestos touch
   window.L = new Lenis({ duration: 1.25, smoothWheel: true, touchMultiplier: 1.4 });
   L.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => L.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  // Barra de progresso global
   gsap.to('#pg', {
     scaleX: 1,
     ease: 'none',
@@ -1168,7 +1158,7 @@ input[type=range].dimmer::-moz-range-thumb {
     .to('#cw', { '--m': '84%', duration: 1.15, ease: 'none' }, .2)
     .fromTo('#tag', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .5 }, 1.05);
 
-  // Pílula flutuante: aparece após a Cena 1 e se recolhe ao chegar no formulário
+  // Pílula flutuante
   const fab = $('#fab');
   ScrollTrigger.create({
     trigger: 'main',
