@@ -11,12 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@property --r {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 900px;
-}
-
 :root {
   --bg: #0f0f0f;
   --surface: #161616;
@@ -676,7 +670,7 @@ body.silence-active .fab {
   font-weight: 600;
 }
 
-/* ===================== CENA 4: OS TRÊS SÍMBOLOS ===================== */
+/* ===================== CENA 4: FOCO DE LUZ DE MUSEU ===================== */
 .sp {
   max-width: 78rem;
   margin: 0 auto;
@@ -707,45 +701,80 @@ body.silence-active .fab {
   overflow: hidden;
   border: 1px solid var(--ln);
   background: #0a0a0a;
+  --sx: 50%;
+  --sy: 50%;
+  --srx: 30%;
+  --sry: 24%;
 }
-.pf img {
+.pf .art-base {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform-origin: 50% 50%;
-  will-change: transform;
+  filter: brightness(1) contrast(1);
+  transition: filter 0.85s var(--ease);
 }
-.vl {
+.pf.has-focus .art-base {
+  filter: brightness(0.28) contrast(1.08) saturate(0.85);
+}
+.pf .art-lit {
   position: absolute;
   inset: 0;
-  --r: 900px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
   pointer-events: none;
-  background: radial-gradient(circle var(--r) at 50% 50%, transparent 18%, rgba(10, 10, 10, 0.88) 100%);
-  transition: --r 1s var(--ease);
+  filter: brightness(1.18) contrast(1.07);
+  -webkit-mask-image: radial-gradient(ellipse var(--srx) var(--sry) at var(--sx) var(--sy), #000 32%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse var(--srx) var(--sry) at var(--sx) var(--sy), #000 32%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+  transition: opacity 0.75s var(--ease);
 }
+.pf.has-focus .art-lit {
+  opacity: 1;
+}
+.pf .spot-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(ellipse calc(var(--srx) * 1.15) calc(var(--sry) * 1.15) at var(--sx) var(--sy), rgba(248, 241, 229, 0.42) 0%, rgba(242, 239, 233, 0.12) 52%, transparent 82%);
+  transition: opacity 0.8s var(--ease);
+}
+.pf.has-focus .spot-beam {
+  opacity: 1;
+}
+
 .ov {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 3;
-  transition: opacity 0.45s ease;
 }
-.ov.zoomed { opacity: 0; pointer-events: none; }
-.ov.zoomed .hs { pointer-events: none; }
-
 .hs {
   position: absolute;
   left: 0;
   top: 0;
   pointer-events: auto;
   cursor: pointer;
-  opacity: 0.72;
+  opacity: 0.78;
   background: none;
   border: 0;
   padding: 0;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.45s var(--ease);
 }
-.hs:hover, .hs.on { opacity: 1; }
+.ov.has-focus .hs:not(.on) {
+  opacity: 0.34;
+}
+.ov.has-focus .hs:not(.on) .hs-chip {
+  opacity: 0;
+  transform: translateY(3px);
+}
+.hs:hover, .hs.on { opacity: 1 !important; }
+.hs:hover .hs-chip, .hs.on .hs-chip {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
 .hs::before {
   content: "";
   position: absolute;
@@ -756,21 +785,21 @@ body.silence-active .fab {
 }
 .dt {
   position: absolute;
-  left: -5px;
-  top: -5px;
-  width: 10px;
-  height: 10px;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--os);
-  box-shadow: 0 0 0 3px rgba(15, 15, 15, 0.6);
+  box-shadow: 0 0 12px rgba(242, 239, 233, 0.7), 0 0 0 2px rgba(15, 15, 15, 0.55);
 }
 .rg {
   position: absolute;
-  left: -22px;
-  top: -22px;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(242, 239, 233, 0.85);
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(242, 239, 233, 0.72);
   border-radius: 50%;
   opacity: 0;
   transform: scale(0.45);
@@ -787,23 +816,24 @@ body.silence-active .fab {
   white-space: nowrap;
   padding: 0.28rem 0.62rem;
   border-radius: 99px;
-  background: rgba(15, 15, 15, 0.86);
+  background: rgba(15, 15, 15, 0.84);
   border: 1px solid rgba(242, 239, 233, 0.24);
   font-family: inherit;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--os);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
 }
 .hs.flip-left .hs-chip {
   left: auto;
   right: 14px;
 }
 
-/* Barra de controle abaixo da imagem (Pan & Zoom + Mobile Nav) */
+/* Barra de controle abaixo da imagem */
 .art-bar {
   width: min(100%, 460px, calc(74svh * 2 / 3));
   display: flex;
@@ -1394,24 +1424,25 @@ input[type="range"]::-moz-range-thumb {
     </div>
   </section>
 
-  <!-- Cena 4: deconstrução da obra com Pan & Zoom -->
+  <!-- Cena 4: Foco de Luz de Museu (obra inteira, sem cortes) -->
   <section class="sp fade-on-silence" id="sp">
     <div class="pal">
       <div class="pw">
-        <div class="pf">
-          <img id="art" src="./CLAMOR.jpg" alt="A obra Clamor.">
-          <div class="vl" id="vl"></div>
+        <div class="pf" id="artFrame">
+          <img class="art-base" id="artBase" src="./CLAMOR.jpg" alt="A obra Clamor.">
+          <img class="art-lit" id="artLit" src="./CLAMOR.jpg" alt="" aria-hidden="true">
+          <div class="spot-beam" id="spotBeam" aria-hidden="true"></div>
         </div>
         <div class="ov" id="ov">
-          <button type="button" class="hs flip-left on" data-idx="0" style="left:72%;top:79%" aria-label="Ver símbolo 1: Tigela vazia">
+          <button type="button" class="hs flip-left" data-idx="0" style="left:72%;top:79%" aria-label="Iluminar símbolo 1: Tigela vazia">
             <i class="rg"></i><i class="dt"></i>
             <span class="hs-chip">01 · Tigela vazia</span>
           </button>
-          <button type="button" class="hs" data-idx="1" style="left:41%;top:70%" aria-label="Ver símbolo 2: Manto no chão">
+          <button type="button" class="hs" data-idx="1" style="left:41%;top:70%" aria-label="Iluminar símbolo 2: Manto no chão">
             <i class="rg"></i><i class="dt"></i>
             <span class="hs-chip">02 · Manto no chão</span>
           </button>
-          <button type="button" class="hs" data-idx="2" style="left:55%;top:34%" aria-label="Ver símbolo 3: Mão que ergue a venda">
+          <button type="button" class="hs" data-idx="2" style="left:55%;top:34%" aria-label="Iluminar símbolo 3: Mão que ergue a venda">
             <i class="rg"></i><i class="dt"></i>
             <span class="hs-chip">03 · Mão e venda</span>
           </button>
@@ -1424,14 +1455,14 @@ input[type="range"]::-moz-range-thumb {
           <span class="step-counter" id="symCounter">Obra</span>
           <button type="button" class="icon-btn" id="nextSym" aria-label="Próximo símbolo">→</button>
         </div>
-        <button type="button" class="icon-btn active" id="resetZoom">Ver obra inteira</button>
+        <button type="button" class="icon-btn active" id="resetLight">Luz completa</button>
       </div>
     </div>
 
     <div class="nar">
       <span class="et-num rv">Etapa 03 · Leitura Guiada</span>
       <h2 class="rv">3. Reflexão: Os três Símbolos da Obra</h2>
-      <p class="rv">A imagem traduz visualmente o caminho espiritual de Bartimeu em três elementos muito fortes. Selecione cada símbolo para aproximar o olhar:</p>
+      <p class="rv">A imagem traduz visualmente o caminho espiritual de Bartimeu em três elementos muito fortes. Selecione cada símbolo para direcionar a luz:</p>
 
       <div class="ac" id="accordion">
         <div class="ai" data-idx="0">
@@ -1673,7 +1704,7 @@ input[type="range"]::-moz-range-thumb {
       .fromTo("#crown", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power2.out" }, 0.24)
       .fromTo("#tag", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.62);
 
-    // Revelação suave de elementos (com refresh automático pós-carregamento)
+    // Revelação suave de elementos
     $$(".rv").forEach((el) => {
       gsap.from(el, {
         y: 24,
@@ -1695,7 +1726,7 @@ input[type="range"]::-moz-range-thumb {
       });
     });
 
-    // Recalcula todas as posições após carregamento de imagens e fontes
+    // Recalcula posições após carregamento de imagens e fontes
     let refreshTimer = null;
     const scheduleRefresh = () => {
       clearTimeout(refreshTimer);
@@ -1815,24 +1846,33 @@ input[type="range"]::-moz-range-thumb {
     sbMute.setAttribute("aria-pressed", String(!soundOn));
   });
 
-  // ===================== CENA 4: PAN & ZOOM NOS SÍMBOLOS =====================
+  // ===================== CENA 4: FOCO DE LUZ DE MUSEU =====================
   const symbols = [
-    { name: "Tigela vazia", x: 72, y: 79, scale: 1.85 },
-    { name: "Manto no chão", x: 41, y: 70, scale: 1.85 },
-    { name: "Mão e venda", x: 55, y: 34, scale: 1.85 }
+    { name: "Tigela vazia", x: 72, y: 79, rx: 28, ry: 18 },
+    { name: "Manto no chão", x: 40, y: 71, rx: 36, ry: 27 },
+    { name: "Mão e venda", x: 54, y: 34, rx: 30, ry: 31 }
   ];
 
-  const artImg = $("#art");
-  const vl = $("#vl");
+  const artFrame = $("#artFrame");
   const ov = $("#ov");
   const items = $$("#accordion .ai");
   const hotspots = $$("#ov .hs");
   const symCounter = $("#symCounter");
-  const resetZoomBtn = $("#resetZoom");
+  const resetLightBtn = $("#resetLight");
+  const spotState = { x: 50, y: 50, rx: 30, ry: 24 };
   let activeSymbol = -1;
 
+  function applySpotVars() {
+    artFrame.style.setProperty("--sx", spotState.x.toFixed(2) + "%");
+    artFrame.style.setProperty("--sy", spotState.y.toFixed(2) + "%");
+    artFrame.style.setProperty("--srx", spotState.rx.toFixed(2) + "%");
+    artFrame.style.setProperty("--sry", spotState.ry.toFixed(2) + "%");
+  }
+
   function focusSymbol(idx) {
+    const wasOff = activeSymbol < 0;
     activeSymbol = idx;
+
     items.forEach((item, i) => {
       const open = i === idx;
       item.classList.toggle("on", open);
@@ -1842,41 +1882,38 @@ input[type="range"]::-moz-range-thumb {
 
     if (idx < 0) {
       symCounter.textContent = "Obra";
-      resetZoomBtn.classList.add("active");
-      ov.classList.remove("zoomed");
-      vl.style.setProperty("--r", "900px");
-      if (hasGSAP) {
-        gsap.to(artImg, { scale: 1, xPercent: 0, yPercent: 0, duration: rm ? 0 : 1.05, ease: "power3.out" });
-      } else {
-        artImg.style.transform = "scale(1)";
-      }
+      resetLightBtn.classList.add("active");
+      artFrame.classList.remove("has-focus");
+      ov.classList.remove("has-focus");
       if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 650);
       return;
     }
 
     const s = symbols[idx];
-    const tx = (50 - s.x) * (s.scale - 0.85);
-    const ty = (50 - s.y) * (s.scale - 0.85);
-    const clampedX = Math.max(-34, Math.min(34, tx));
-    const clampedY = Math.max(-34, Math.min(34, ty));
-
     symCounter.textContent = `${idx + 1} / ${symbols.length}`;
-    resetZoomBtn.classList.remove("active");
-    ov.classList.add("zoomed");
-    vl.style.setProperty("--r", "240px");
+    resetLightBtn.classList.remove("active");
 
-    if (hasGSAP) {
-      gsap.to(artImg, {
-        scale: s.scale,
-        xPercent: clampedX,
-        yPercent: clampedY,
-        duration: rm ? 0 : 1.15,
-        ease: "power3.inOut"
-      });
-      setTimeout(() => ScrollTrigger.refresh(), 650);
+    if (wasOff || rm || !hasGSAP) {
+      spotState.x = s.x;
+      spotState.y = s.y;
+      spotState.rx = s.rx;
+      spotState.ry = s.ry;
+      applySpotVars();
     } else {
-      artImg.style.transform = `translate(${clampedX}%, ${clampedY}%) scale(${s.scale})`;
+      gsap.to(spotState, {
+        x: s.x,
+        y: s.y,
+        rx: s.rx,
+        ry: s.ry,
+        duration: 0.95,
+        ease: "power3.inOut",
+        onUpdate: applySpotVars
+      });
     }
+
+    artFrame.classList.add("has-focus");
+    ov.classList.add("has-focus");
+    if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 650);
   }
 
   items.forEach((item, i) => {
@@ -1888,11 +1925,11 @@ input[type="range"]::-moz-range-thumb {
   hotspots.forEach((hs) => {
     hs.addEventListener("click", () => {
       const idx = Number(hs.dataset.idx);
-      focusSymbol(idx);
+      focusSymbol(activeSymbol === idx ? -1 : idx);
     });
   });
 
-  resetZoomBtn.addEventListener("click", () => focusSymbol(-1));
+  resetLightBtn.addEventListener("click", () => focusSymbol(-1));
   $("#prevSym").addEventListener("click", () => {
     const next = activeSymbol <= 0 ? symbols.length - 1 : activeSymbol - 1;
     focusSymbol(next);
